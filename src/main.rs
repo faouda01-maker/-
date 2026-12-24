@@ -1,35 +1,34 @@
-use serde::{Deserialize, Serialize};
+mod plugin;
+mod manager;
 
-#[derive(Debug, Serialize, Deserialize)]
-struct Plugin {
-    name: String,
-    version: String,
-    enabled: bool,
-}
+use plugin::Plugin;
+use manager::PluginManager;
 
 fn main() {
     println!("================================");
     println!("          ZCord v0.1.0");
     println!("================================");
 
-    let plugins: Vec<Plugin> = vec![
-        Plugin {
-            name: "Example Plugin".to_string(),
-            version: "1.0.0".to_string(),
-            enabled: true,
-        },
-    ];
+    let mut manager = PluginManager::new();
+
+    let plugin = Plugin::new(
+        "Example Plugin",
+        "1.0.0",
+        "First ZCord test plugin",
+    );
+
+    manager.add_plugin(plugin);
 
     println!("Plugin Manager initialized!");
+    println!("Total plugins: {}", manager.count());
 
-    for plugin in plugins {
-        println!(
-            "Plugin: {} | Version: {} | Enabled: {}",
-            plugin.name,
-            plugin.version,
-            plugin.enabled
-        );
+    for plugin in manager.list_plugins() {
+        println!("Name: {}", plugin.name);
+        println!("Version: {}", plugin.version);
+        println!("Description: {}", plugin.description);
+        println!("Enabled: {}", plugin.enabled);
+        println!("Compatible: {}", plugin.compatible);
     }
 
-    println!("ZCord Core is running!");
+    println!("ZCord Core initialized successfully!");
 }

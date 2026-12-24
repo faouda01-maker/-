@@ -1,2 +1,12 @@
 # ZCord
-Open-source plugin compatibility platform for Discord Phoenix, designed to bring Vencord plugins to Phoenix.
+
+Open-source plugin compatibility platform for Discord Phoenix.
+
+## Features
+- Plugin Manager
+- Vencord compatibility layer
+- Plugin settings
+- Lightweight architecture
+
+## Status
+Early development.
